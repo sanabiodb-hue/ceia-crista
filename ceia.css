@@ -82,12 +82,12 @@ a { color: inherit; text-underline-offset: .18em }
 .assurances li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .84rem; line-height: 1.35 }
 .assurances .icon { width: 24px; height: 24px; color: #742130 }
 .feature, .moments { padding-block: var(--space) }
+.tv, .family-options { padding-top: var(--space) }
 .feature h2 { text-align: center; margin-bottom: clamp(24px, 4vw, 52px) }
 .feature h2 em { display: block }
 .split { display: grid; overflow: hidden; border-radius: 24px; background: #5a1520; color: #fff9f0 }
 .feature-photo { position: relative; min-height: 240px; aspect-ratio: 1.32 }
 .feature-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 42% }
-.feature-photo span { position: absolute; top: 20px; left: 20px; padding: 6px 15px; border-radius: 99px; background: #fff4de; color: #561b20; font-size: .8rem; font-weight: 700 }
 .feature-copy { align-self: center; padding: clamp(25px, 5vw, 72px) }
 .feature-copy h3 { max-width: 13ch; font: 600 clamp(2.2rem, 4vw, 3.8rem)/1.02 var(--display) }
 .feature-copy p { margin-top: 15px }
@@ -95,7 +95,6 @@ a { color: inherit; text-underline-offset: .18em }
 .feature-copy .buy { background: #fff5e3; color: #5a1520; margin-top: 10px }
 .preview { background: #efeadd; border-block: 1px solid #e6dece; padding-block: clamp(34px, 4.5vw, 70px) }
 .preview-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 25px }
-.preview-heading p { color: var(--muted); margin-top: 9px }
 .controls { gap: 8px }
 .controls button {
   display: grid; place-items: center; width: 44px; height: 44px;
@@ -114,13 +113,15 @@ a { color: inherit; text-underline-offset: .18em }
 .leaf:nth-child(3n + 2) .page-mat { background: #eccbb7 }
 .leaf:nth-child(3n) .page-mat { background: #e4d3a9 }
 .page-mat img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); height: 85%; width: auto; box-shadow: 3px 5px 10px #56402d2e; pointer-events: none }
-.leaf figcaption { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding: 11px 2px 2px; font-weight: 740 }
-.leaf figcaption small { font-size: .73rem; font-weight: 600; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums }
+.leaf figcaption { padding: 11px 2px 2px; font-weight: 740 }
 
 .photo-rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(74%, 310px); gap: clamp(12px, 1.6vw, 22px); margin-top: 25px; padding-bottom: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin }
 .photo-rail figure { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 9/16; border-radius: 18px; scroll-snap-align: start; background: #30221a }
 .photo-rail img { width: 100%; height: 100%; object-fit: cover }
 .photo-rail figcaption { position: absolute; inset: auto 0 0; padding: 32% 18px 20px; background: linear-gradient(transparent, #180f0bd9 68%); color: white; font: 600 clamp(1.25rem, 2vw, 1.7rem)/1.12 var(--display) }
+.tv p { max-width: 64ch; margin-top: 14px; color: var(--muted) }
+.tv-rail { grid-auto-columns: 84% }
+.tv-rail img { height: auto; aspect-ratio: 16 / 9; border-radius: 18px; scroll-snap-align: start }
 .schedule { background: #e2e8d4; color: var(--forest); padding-block: var(--space) }
 .schedule h2 em { color: #495c31 }
 .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 35px }
@@ -134,6 +135,14 @@ a { color: inherit; text-underline-offset: .18em }
 .time { position: relative; margin-bottom: 10px; padding: 4px 12px; border-radius: 100px; background: var(--forest); color: var(--paper); font-size: .76rem; font-weight: 690; line-height: 1.4; font-variant-numeric: tabular-nums }
 .timeline strong { font: 600 clamp(1.05rem, 1.7vw, 1.6rem)/1.18 var(--display); letter-spacing: -.005em }
 .step-art img, .step-art:has(img[src*="foto"]) img { width: 88px; height: 88px; max-width: none; object-fit: cover; border-radius: 50%; border: 3px solid var(--paper); box-shadow: 0 6px 16px #2f3a1d33 }
+
+.family-options-list { display: grid; gap: 12px; margin-top: 24px }
+.family-options-list li {
+  display: grid; align-content: start; gap: 5px; padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line); border-radius: 18px; background: #f2ebe0;
+}
+.family-options-list strong { font: 600 clamp(1.25rem, 2.2vw, 1.85rem)/1.15 var(--display) }
+.family-options-list span { color: var(--muted) }
 
 .offer { display: grid; gap: 24px; width: min(900px, calc(100% - var(--gutter) * 2)); margin-block: var(--space); background: white; border: 1px solid #c8a667; border-radius: 24px; box-shadow: 0 18px 45px #63452116; overflow: hidden }
 .cover-stage { grid-row: 1; display: grid; place-items: center; padding: 30px; background: radial-gradient(ellipse at center, #fff4dc, #eee0c7) }
@@ -158,10 +167,11 @@ a { color: inherit; text-underline-offset: .18em }
 .extra-art { position: relative; aspect-ratio: 1.56; border-radius: 18px; background: #efd0b2 }
 .add-ons li:nth-child(2) .extra-art { background: #d7ddc6 }
 .add-ons li:nth-child(3) .extra-art { background: #eacac2 }
-.extra-cover, .marker-sheet { width: auto; height: 78%; border-radius: 1px 3px 3px 1px; box-shadow: 4px 7px 12px #50362236 }
-.extra-cover { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-5deg) }
-.marker-sheet { position: absolute; top: 13%; left: 44%; transform: rotate(9deg) }
-.add-ons li:nth-child(2) .extra-cover { left: 45% }
+.extra-cover {
+  position: absolute; top: 50%; left: 50%; width: auto; height: 78%;
+  border-radius: 1px 3px 3px 1px; box-shadow: 4px 7px 12px #50362236;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
 .add-ons li:nth-child(3) .extra-cover { transform: translate(-50%, -50%) rotate(5deg) }
 .extra-copy { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; padding: 15px 1px 0 }
 .extra-copy h3 { flex: 1 1 auto; font: 600 clamp(1.25rem, 1.85vw, 1.7rem)/1.13 var(--display); letter-spacing: -.005em }
@@ -207,6 +217,8 @@ details p { padding: 0 28px 18px 2px; color: var(--muted); max-width: 70ch }
   .split { grid-template-columns: 1fr 1fr }
   .feature-photo { min-height: 420px; aspect-ratio: auto }
   .photo-rail { grid-auto-columns: calc((100% - 3 * clamp(12px, 1.6vw, 22px)) / 4) }
+  .tv-rail { grid-auto-columns: calc((100% - 2 * clamp(12px, 1.6vw, 22px)) / 3) }
+  .family-options-list { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .offer { grid-template-columns: .8fr 1.2fr; gap: 0 }
   .cover-stage { grid-column: 1; grid-row: 1 / 3 }
   .cover-stage img { width: 83% }
@@ -217,7 +229,6 @@ details p { padding: 0 28px 18px 2px; color: var(--muted); max-width: 70ch }
   h2 { font-size: clamp(2.25rem, 7.8vw, 3.25rem) }
   .preview { padding-block: 32px }
   .preview-heading { align-items: center; gap: 9px; margin-bottom: 16px }
-  .preview-heading p { font-size: .87rem; max-width: 28ch }
   .controls { gap: 4px }
   .controls button { width: 44px; height: 44px }
   .leaf { flex-basis: min(77%, 310px) }
