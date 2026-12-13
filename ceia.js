@@ -87,14 +87,22 @@
   window.addEventListener('resize', measure, { passive: true });
 
   const sticky = document.querySelector('.sticky');
-  const heroButton = document.querySelector('.hero-order .buy');
-  const inlineButtons = document.querySelectorAll('.offer-order .buy, .final .buy');
+  const hero = document.querySelector('.hero');
+  const video = hero.querySelector('video');
+
+  function syncMotion() {
+    if (reducedMotion.matches) video.pause();
+    else video.play().catch(() => {});
+  }
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
+  const inlineButtons = document.querySelectorAll('.feature .buy, .offer-order .buy, .final .buy');
   const mobile = matchMedia('(max-width: 700px)');
   let frame = 0;
 
   function updateSticky() {
     frame = 0;
-    const pastHero = mobile.matches && heroButton.getBoundingClientRect().bottom <= 0;
+    const pastHero = mobile.matches && hero.getBoundingClientRect().bottom <= 0;
     const visibleButton = pastHero && Array.from(inlineButtons).some(button => {
       const rect = button.getBoundingClientRect();
       return rect.top >= 0 && rect.bottom <= window.innerHeight;
