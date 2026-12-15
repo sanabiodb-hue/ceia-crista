@@ -96,6 +96,19 @@
   }
   reducedMotion.addEventListener('change', syncMotion);
   syncMotion();
+  const demo = document.querySelector('#demo video');
+  const playDemo = document.querySelector('.play-demo');
+  function startDemo() {
+    demo.play().catch(() => { playDemo.hidden = false; });
+  }
+  playDemo.addEventListener('click', event => {
+    event.preventDefault();
+    startDemo();
+  });
+  document.querySelector('.watch').addEventListener('click', startDemo);
+  demo.addEventListener('play', () => { playDemo.hidden = true; });
+  demo.addEventListener('ended', () => { playDemo.hidden = false; });
+
   const inlineButtons = document.querySelectorAll('.feature .buy, .offer-order .buy, .final .buy');
   const mobile = matchMedia('(max-width: 700px)');
   let frame = 0;

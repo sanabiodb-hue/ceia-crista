@@ -61,7 +61,7 @@ a { color: inherit; text-underline-offset: .18em }
 .buy:active { transform: scale(.98) }
 
 .hero, .final { position: relative; isolation: isolate; overflow: hidden; background: #271b15; color: white }
-.hero-inner { min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between; gap: 7rem; padding-block: 24px clamp(36px, 8svh, 80px) }
+.hero-inner { min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between; gap: 6rem; padding-block: 24px clamp(24px, 5svh, 60px) }
 .hero video, .hero-still, .hero-still img, .final-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
 }
@@ -71,7 +71,7 @@ a { color: inherit; text-underline-offset: .18em }
   background: linear-gradient(0deg, #180e0bf7, #180e0bbd 40%, transparent 78%), linear-gradient(180deg, #160e0ab8, transparent 25%);
 }
 .wordmark { gap: .38em; font: 600 1.5rem/1 var(--display) }
-.invitation h1 { font-size: clamp(2.85rem, 11vw, 4.35rem); max-width: 13.5ch; line-height: .98 }
+.invitation h1 { font-size: clamp(2.12rem, 9.5vw, 4rem); max-width: 17ch; line-height: .98 }
 .invitation h1 em, .final h2 em { display: block; color: #efd29e }
 .invitation p { margin-block: 18px 24px; max-width: 37ch; font-size: clamp(1rem, 1.4vw, 1.2rem) }
 .invitation small { display: block; margin-top: 10px; font-size: .79rem }
@@ -82,12 +82,20 @@ a { color: inherit; text-underline-offset: .18em }
 .assurances li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .84rem; line-height: 1.35 }
 .assurances .icon { width: 24px; height: 24px; color: #742130 }
 .feature, .moments { padding-block: var(--space) }
-.tv, .family-options { padding-top: var(--space) }
-.feature h2 { text-align: center; margin-bottom: clamp(24px, 4vw, 52px) }
+.tv { padding-top: var(--space) }
+.family-options { padding-bottom: var(--space) }
+.feature h2 { text-align: center; margin-bottom: 20px }
 .feature h2 em { display: block }
 .split { display: grid; overflow: hidden; border-radius: 24px; background: #5a1520; color: #fff9f0 }
-.feature-photo { position: relative; min-height: 240px; aspect-ratio: 1.32 }
-.feature-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 42% }
+.lead { max-width: 61ch; text-align: center; margin: 0 auto 34px; color: var(--muted); font-size: 1.08rem }
+.watch { display: block; width: fit-content; margin-top: 12px; padding-block: 8px; color: #ffe4b2; font-size: .92rem; font-weight: 650 }
+.feature-photo { position: relative; align-self: center; width: 100%; aspect-ratio: 4/5; background: #28100e; scroll-margin-top: 16px }
+.feature-photo video { display: block; width: 100%; height: 100%; object-fit: cover }
+.play-demo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff6e6; border-radius: 30px; padding: 14px 18px; font-size: .92rem; font-weight: 700; color: #5a1520; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 30px #13060460 }
+.feature-copy h3 + p { font: italic 500 clamp(1.55rem,2.4vw,2.1rem)/1.2 var(--display); color: #efd29e }
+.optional-note, .final-copy p { margin-top: 18px; max-width: 54ch }
+.final-copy p { margin-inline: auto }
+.final::before { background: #1d100ebd }
 .feature-copy { align-self: center; padding: clamp(25px, 5vw, 72px) }
 .feature-copy h3 { max-width: 13ch; font: 600 clamp(2.2rem, 4vw, 3.8rem)/1.02 var(--display) }
 .feature-copy p { margin-top: 15px }
@@ -146,7 +154,10 @@ a { color: inherit; text-underline-offset: .18em }
 
 .offer { display: grid; gap: 24px; width: min(900px, calc(100% - var(--gutter) * 2)); margin-block: var(--space); background: white; border: 1px solid #c8a667; border-radius: 24px; box-shadow: 0 18px 45px #63452116; overflow: hidden }
 .cover-stage { grid-row: 1; display: grid; place-items: center; padding: 30px; background: radial-gradient(ellipse at center, #fff4dc, #eee0c7) }
-.cover-stage img { width: min(58%, 225px); transform: perspective(800px) rotateY(-12deg) rotateZ(-5deg); border-radius: 2px 6px 5px 2px; box-shadow: 4px 3px #ddd1bb, 15px 20px 24px #59371d40 }
+.kit { position: relative; width: min(100%, 340px); aspect-ratio: 1/1.26 }
+.kit img { position: absolute; width: 68%; top: 8%; left: 4%; transform: rotate(-7deg); border-radius: 3px; box-shadow: 3px 4px #ddd1bb, 8px 14px 22px #59371d40 }
+.kit .kit-back { top: 4%; left: 29%; transform: rotate(9deg) }
+.kit .kit-screen { width: 79%; top: auto; bottom: 1%; left: 23%; transform: rotate(3deg); border: 6px solid #25211f; border-radius: 10px }
 .offer-copy, .offer-order { padding-inline: clamp(20px, 3vw, 40px) }
 .offer-order { padding-bottom: 32px }
 .offer h2 { font-size: clamp(2.3rem, 3.5vw, 3.4rem) }
@@ -209,19 +220,19 @@ details p { padding: 0 28px 18px 2px; color: var(--muted); max-width: 70ch }
 @media (min-width: 701px) {
   .hero-inner { min-height: 88vh; padding-block: 34px clamp(55px, 10vh, 105px) }
   .hero video { object-position: center }
-  .hero::before { background: linear-gradient(90deg, #160d0bee, #1a100dd9 28%, #1a100d82 52%, transparent 82%), linear-gradient(0deg, #1a100d70, transparent 42%) }
-  .invitation h1 { font-size: clamp(3.6rem, 6.4vw, 5.85rem) }
+  .hero::before { background: linear-gradient(90deg, #160d0bee, #1a100dd9 28%, #1a100db0 52%, transparent 82%), linear-gradient(0deg, #1a100d70, transparent 42%) }
+  .invitation h1 { font-size: clamp(3.05rem, 5.35vw, 5rem) }
   .assurances ul { grid-template-columns: repeat(4, 1fr); gap: 0 }
   .assurances li { padding-inline: 14px; justify-content: center }
   .assurances li + li { border-left: 1px solid #d5c7b5 }
   .split { grid-template-columns: 1fr 1fr }
-  .feature-photo { min-height: 420px; aspect-ratio: auto }
+  .feature-copy { padding: clamp(24px, 3.2vw, 48px) }
   .photo-rail { grid-auto-columns: calc((100% - 3 * clamp(12px, 1.6vw, 22px)) / 4) }
   .tv-rail { grid-auto-columns: calc((100% - 2 * clamp(12px, 1.6vw, 22px)) / 3) }
   .family-options-list { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .offer { grid-template-columns: .8fr 1.2fr; gap: 0 }
   .cover-stage { grid-column: 1; grid-row: 1 / 3 }
-  .cover-stage img { width: 83% }
+
   .offer-copy { grid-column: 2; padding-top: 36px }
   .offer-order { grid-column: 2; margin-top: 24px }
 }
@@ -265,6 +276,9 @@ details p { padding: 0 28px 18px 2px; color: var(--muted); max-width: 70ch }
   html { scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom)) }
 }
 @media (max-width: 375px) {
+  .buy { gap: 8px; font-size: .88rem }
+  .hero .buy, .offer .buy, .final .buy { padding-inline: 14px }
+  .sticky .buy { padding-inline: 12px }
   .preview-heading { flex-wrap: wrap }
   .preview-heading h2 { font-size: 2rem }
   .controls button { width: 44px }
